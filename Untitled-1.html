@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Simran ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Comic Sans MS', cursive;
+    background: linear-gradient(135deg, #ffb6c1, #ffe4e1);
+    overflow: hidden;
+}
+
+/* PERFECT CENTERING */
+.container {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 20px;
+}
+
+h1, h2 {
+    color: #ff1493;
+}
+
+button {
+    padding: 14px 28px;
+    font-size: 18px;
+    border-radius: 30px;
+    border: none;
+    cursor: pointer;
+    margin: 10px;
+    transition: 0.3s;
+}
+
+.yes {
+    background: #ff69b4;
+    color: white;
+    box-shadow: 0 0 12px pink;
+}
+
+.no {
+    background: white;
+    color: #ff1493;
+    position: absolute;
+}
+
+.hidden {
+    display: none;
+}
+
+.hello-kitty {
+    width: 150px;
+    margin-bottom: 15px;
+    animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+}
+
+/* Floating hearts */
+.heart {
+    position: absolute;
+    color: red;
+    font-size: 20px;
+    animation: float 6s linear infinite;
+}
+
+@keyframes float {
+    0% { bottom: -10px; opacity: 0; }
+    50% { opacity: 1; }
+    100% { bottom: 110%; opacity: 0; }
+}
+
+/* Kiss animation */
+.kiss {
+    width: 220px;
+    animation: pop 1.5s ease;
+}
+
+@keyframes pop {
+    0% { transform: scale(0); }
+    50% { transform: scale(1.2); }
+    100% { transform: scale(1); }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Background Music -->
+<audio id="bgMusic" loop>
+    <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_4e8f35d2c7.mp3" type="audio/mpeg">
+</audio>
+
+<div class="container" id="step1">
+    <img class="hello-kitty" src="https://media.giphy.com/media/JIX9t2j0ZTN9S/giphy.gif">
+    <h1>Hi Simran 🥺💖</h1>
+    <h2>Do you know how special you are to me?</h2>
+    <button class="yes" onclick="startLove()">Tell me 💕</button>
+</div>
+
+<div class="container hidden" id="step2">
+    <img class="hello-kitty" src="https://media.giphy.com/media/3oriO0OEd9QIDdllqo/giphy.gif">
+    <h2>Every time you smile, my heart goes 💓</h2>
+    <h2>Do you feel the same when you think of me?</h2>
+    <button class="yes" onclick="nextStep(3)">Yes 🥰</button>
+    <button class="no" id="noBtn">No 🙈</button>
+</div>
+
+<div class="container hidden" id="step3">
+    <img class="hello-kitty" src="https://media.giphy.com/media/l0MYt5jPR6QX5pnqM/giphy.gif">
+    <h1>Simran 💖</h1>
+    <h2>From Deepanshu ❤️</h2>
+    <h2>Will you be my Valentine? 🌹</h2>
+    <button class="yes" onclick="finalYes()">YES 💘</button>
+</div>
+
+<div class="container hidden" id="final">
+    <img class="kiss" src="https://media.giphy.com/media/11k3oaUjSlFR4I/giphy.gif">
+    <h1>MWAHHH 😘💖</h1>
+    <h2>I love you so much Simran 🥹</h2>
+    <h2>You’re my forever Valentine 💍✨</h2>
+</div>
+
+<script>
+function startLove() {
+    document.getElementById("bgMusic").play();
+    nextStep(2);
+}
+
+function nextStep(step) {
+    document.querySelectorAll('.container').forEach(c => c.classList.add('hidden'));
+    document.getElementById('step' + step).classList.remove('hidden');
+}
+
+function finalYes() {
+    document.querySelectorAll('.container').forEach(c => c.classList.add('hidden'));
+    document.getElementById('final').classList.remove('hidden');
+}
+
+// Naughty No button 😏
+const noBtn = document.getElementById('noBtn');
+noBtn.addEventListener('mouseover', () => {
+    noBtn.style.left = Math.random() * (window.innerWidth - 100) + 'px';
+    noBtn.style.top = Math.random() * (window.innerHeight - 50) + 'px';
+});
+
+// Floating hearts
+setInterval(() => {
+    const heart = document.createElement('div');
+    heart.className = 'heart';
+    heart.innerHTML = '❤️';
+    heart.style.left = Math.random() * 100 + 'vw';
+    heart.style.fontSize = (15 + Math.random() * 20) + 'px';
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 6000);
+}, 400);
+</script>
+
+</body>
+</html>
